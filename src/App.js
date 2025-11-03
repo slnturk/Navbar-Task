@@ -1,23 +1,29 @@
-import logo from './logo.svg';
+
 import './App.css';
+import {Routes, Route} from 'react-router-dom'
+import Home from './components/Home'
+import AboutUs from './components/AboutUs';
+import Navbar from './components/Navbar';
+import Mission from './components/Mission';
+import WrongPath from './components/WrongPath';
+import History from './components/History';
+import Company from './components/Company';
+import Team from './components/Team';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar />
+      <Routes>
+        <Route path='/' element={<Home/>} />
+        <Route path='/aboutUs' element={<AboutUs/>} />
+        <Route path='/mission' element={<Mission/>} />
+        <Route path='/history' element={<History/>} >
+          <Route path='company' element={<Company/>} />
+          <Route path='team' element={<Team/>} />
+        </Route>
+        <Route path='*' element={<WrongPath/>} />
+      </Routes>
     </div>
   );
 }
